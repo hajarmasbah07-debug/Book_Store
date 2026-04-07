@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Dancing+Script&family=Pacifico&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/variables.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/buttons.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/cards.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+  <title>BOOK STORE</title>
+</head>
+
+<body>
+  <div class="headerContainer">
+    <div class="header">
+      <a href="{{ url_for('index') }}" class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" />
+      </a>
+      <div class="headerLinks">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        {% if session.get('user_id') %}
+          {% if session.get('user_type') == 'admin' %}
+            <button class="btn" onclick="window.location.href='{{ url_for('admin_dashboard') }}'">Administrateur</button>
+          {% else %}
+            <a href="{{ url_for('panier') }}">Panier</a>
+            <a href="{{ url_for('profil') }}">Profil</a>
+          {% endif %}
+          <button class="btn" onclick="window.location.href='{{ url_for('deconnexion') }}'">Déconnexion</button>
+        {% else %}
+          <!-- SI L'UTILISATEUR N'EST PAS CONNECTÉ -->
+          <button class="btn" onclick="window.location.href='{{ url_for('connexion') }}'">Connexion</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="popup-overlay" id="popupOverlay"></div>
+        <div class="popup-notification {{ category }}" id="popupNotification">
+          <button class="close-btn" onclick="closePopup()">&times;</button>
+          <p>{{ message }}</p>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="landingPageContainer">
+    <div class="landingPage">
+      <div class="leftSide">
+        <p class="welcome" id="w" style="text-shadow: #f5f5f5 2px 2px 4px;"> Welcome to our Library </p>
+        <h1 class="slogan">Discover your next adventure</h1>
+        <p class="description"> " A book is a dream you hold in your hands. "</p>
+        <div class="searchBar">
+          <input type="text" id="searchInput" placeholder="Chercher un livre" />
+          <button class="btn searchBtn" onclick="rechercher()">Rechercher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES SECTION -->
+  <div class="features">
+    
+    <div class="feature">
+      <i class="fa-solid fa-truck icon"></i>
+      <div>
+        <h3>Service Livraison </h3>
+        <p>Livraison rapide partout au Maroc.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-medal icon"></i>
+      <div>
+        <h3>Garantie de Qualité</h3>
+        <p>Produits sélectionnés avec soin.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-tags icon"></i>
+      <div>
+        <h3>Offres du Jour</h3>
+        <p>Promotions exclusives chaque jour.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-lock icon"></i>
+      <div>
+        <h3>Paiement Sécurisé</h3>
+        <p>Paiement 100% sécurisé.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOOKS SECTION - ALL BOOKS -->
+  <div class="bestSellersContainer" style="max-width: 1300px; margin: auto; padding: 0 16px;">
+    <div class="sectionHeader">
+      <span style="text-transform: uppercase; color: var(--primary); font-weight: 600; font-size: 14px; display: block; letter-spacing: 2px; margin-bottom: 12px;">Browse Our Collection</span>
+      <h1 style="font-size: 36px; color: var(--text-dark); font-family: 'Playfair Display', serif; margin: 0 0 30px 0;">LIVRES</h1>
+      <button class="btn" style="padding: 12px 32px; white-space: nowrap;" onclick="window.location.href='{{ url_for('all_books') }}'">Voir tous les livres</button>
+    </div>
+    <div class="bestSellersScroll">
+      {% for livre in livres %}
+      <div class="card" onclick="window.location.href='{{ url_for('detail_livre', livre_id=livre.id) }}'" style="cursor: pointer;">
+        <div class="cardImg">
+          <img src="{{ url_for('static', filename='images/' + livre.image) }}" alt="{{ livre.titre }}" />
+        </div>
+        <div class="cardInfo">
+          <p class="genre">{{ livre.genre }}</p>
+          <h3>{{ livre.titre }}</h3>
+          <p style="font-size: 13px; color: #777;">{{ livre.auteur }}</p>
+          <p class="price">
+            {% if livre.discount_percentage > 0 %}
+              <span style="text-decoration: line-through; color: #999; font-size: 14px;">{{ "%.2f"|format(livre.prix) }} DH</span>
+               {{ "%.2f"|format(livre.prix_avec_remise()) }} DH
+              <span style="color: #ff6b6b; font-size: 12px;">(-{{ livre.discount_percentage }}%)</span>
+            {% else %}
+               {{ "%.2f"|format(livre.prix) }} DH
+            {% endif %}
+          </p>
+          <div class="stars">
+            {% set note_moyenne = livre.calculer_note_moyenne() %}
+            {% for i in range(5) %}
+              {% if i < note_moyenne %}⭐{% else %}☆{% endif %}
+            {% endfor %}
+            {% if livre.avis|length > 0 %}
+              <span style="font-size: 12px; color: #777;">({{ livre.avis|length }})</span>
+            {% endif %}
+          </div>
+          {% if livre.stock > 0 %}
+            <p style="font-size: 12px; color: yellowgreen; margin: 4px 0;" id="stock-{{ livre.id }}">Disponible: {{ livre.stock }}</p>
+            <button class="btn buyBtn" onclick="event.stopPropagation(); addTopanier({{ livre.id }}, '{{ livre.titre }}')" style="margin-top: 10px;">Acheter</button>
+          {% else %}
+            <p style="font-size: 12px; color: red; margin: 4px 0;" id="stock-{{ livre.id }}">Rupture de Stock</p>
+            <button class="btn buyBtn" style="background: #ccc; cursor: not-allowed;" disabled onclick="event.stopPropagation();">Acheter</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- CATEGORIES SECTION -->
+  <div class="categoryContainer" style="max-width: 1300px; margin: auto; padding: 0 16px;">
+    <div class="sectionHeader">
+      <span>Nos Categories</span>
+      <h1>Nos Categories</h1>
+    </div>
+    <div class="categoryGrid">
+      {% if categories %}
+        {% for category_name, category_books in categories.items() %}
+          <div class="categoryCard" onclick="window.location.href='{{ url_for('browse_category', category_name=category_name) }}'" style="cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; border-radius: 12px; overflow: hidden;">
+            <div style="position: relative; height: 200px; overflow: hidden; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);">
+              {% if category_books %}
+                <img src="{{ url_for('static', filename='images/' + category_books[0].image) }}" alt="{{ category_name }}" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;" />
+              {% endif %}
+              <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; color: white;">
+                  <h3 style="font-size: 24px; font-weight: 700; margin: 0 0 8px 0;">{{ category_name }}</h3>
+                  <p style="margin: 0; font-size: 14px;">{{ category_books|length }} livre{{ 's' if category_books|length != 1 else '' }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="categoryCard"><img src="{{ url_for('static', filename='images/7.png') }}" alt="Poetry" />
+          <h3>Poetry</h3>
+          <p class="price">45 DH</p>
+        </div>
+        <div class="categoryCard"><img src="{{ url_for('static', filename='images/9.png') }}" alt="Romance" />
+          <h3>Romance</h3>
+          <p class="price">49.99 DH</p>
+        </div>
+        <div class="categoryCard"><img src="{{ url_for('static', filename='images/10.png') }}" alt="Psychology" />
+          <h3>Psychology</h3>
+          <p class="price">30 DH</p>
+        </div>
+        <div class="categoryCard"><img src="{{ url_for('static', filename='images/13.png') }}" alt="Romance" />
+          <h3>Romance</h3>
+          <p class="price">40 DH</p>
+        </div>
+        <div class="categoryCard"><img src="{{ url_for('static', filename='images/14.png') }}" alt="Fantasy" />
+          <h3>Fantasy</h3>
+          <p class="price">70 DH</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="trendingContainer" style="max-width: 1300px; margin: auto; padding: 0 16px;">
+    <div class="sectionHeader">
+      <span>Trending</span>
+      <h1>Livres Tendance</h1>
+    </div>
+    <div class="trendingGrid">
+      {% for livre in top_rated_books %}
+      <div class="card" onclick="window.location.href='{{ url_for('detail_livre', livre_id=livre.id) }}'" style="cursor: pointer;">
+        <div class="cardImg">
+          <img src="{{ url_for('static', filename='images/' + livre.image) }}" alt="{{ livre.titre }}" />
+        </div>
+        <div class="cardInfo">
+          <p class="genre">{{ livre.genre }}</p>
+          <h3>{{ livre.titre }}</h3>
+          <p style="font-size: 13px; color: #777; margin: 4px 0;">{{ livre.auteur }}</p>
+          <p class="price">
+            {% if livre.discount_percentage > 0 %}
+              <span style="text-decoration: line-through; color: #999; font-size: 14px;">{{ "%.2f"|format(livre.prix) }} DH</span>
+               {{ "%.2f"|format(livre.prix_avec_remise()) }} DH
+              <span style="color: #ff6b6b; font-size: 12px;">(-{{ livre.discount_percentage }}%)</span>
+            {% else %}
+               {{ "%.2f"|format(livre.prix) }} DH
+            {% endif %}
+          </p>
+          <div class="stars">
+            {% set note_moyenne = livre.calculer_note_moyenne() %}
+            {% for i in range(5) %}
+              {% if i < note_moyenne %}⭐{% else %}☆{% endif %}
+            {% endfor %}
+            {% if livre.avis|length > 0 %}
+              <span style="font-size: 12px; color: #777;">({{ livre.avis|length }})</span>
+            {% endif %}
+          </div>
+          {% if livre.stock > 0 %}
+            <p style="font-size: 12px; color:  yellowgreen; margin: 4px 0;" id="stock-{{ livre.id }}">Stock: {{ livre.stock }}</p>
+            <button class="btn buyBtn" onclick="event.stopPropagation(); addTopanier({{ livre.id }}, '{{ livre.titre }}')" style="margin-top: 10px; width: 100%; padding: 8px 0;">Acheter</button>
+          {% else %}
+            <p style="font-size: 12px; color: red; margin: 4px 0;" id="stock-{{ livre.id }}">Rupture de Stock</p>
+            <button class="btn buyBtn" style="background: #ccc; cursor: not-allowed;" disabled onclick="event.stopPropagation();">Acheter</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- CLIENT REVIEWS SECTION -->
+  <div class="avisClientsContainer" style="max-width: 1300px; margin: 60px auto; padding: 0 16px;">
+    <div class="sectionHeader" style="text-align: center; margin-bottom: 40px;">
+      <h1 style="font-size: 36px; margin: 20px 0;">Avis Des Clients</h1>
+      <p style="font-size: 14px; color: #777;">Ce que nos clients pensent de nos livres</p>
+    </div>
+    
+    {% if avis_clients %}
+    <div class="avisCarousel" style="position: relative; background: linear-gradient(135deg, rgba(100, 150, 200, 0.1) 0%, rgba(200, 100, 200, 0.1) 100%); border-radius: 12px; padding: 40px; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+      
+      <!-- Navigation buttons -->
+      <button class="avisNavBtn" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 36px; cursor: pointer; color: #333; z-index: 10;" onclick="changeAvis(-1)">‹</button>
+      <button class="avisNavBtn" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 36px; cursor: pointer; color: #333; z-index: 10;" onclick="changeAvis(1)">›</button>
+      
+      <!-- Avis Card -->
+      <div class="avisCard" style="background: white; border-radius: 12px; padding: 30px; max-width: 800px; width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+        <div id="avisContent">
+          {% if avis_clients %}
+            {% set premier_avis = avis_clients[0] %}
+            <p style="font-size: 16px; color: #555; margin: 0 0 20px 0; line-height: 1.6; min-height: 80px;">
+              « {{ premier_avis.commentaire if premier_avis.commentaire else 'Excellent ouvrage!' }} »
+            </p>
+            <div style="font-size: 24px; margin-bottom: 15px; letter-spacing: 2px;">
+              {% for i in range(premier_avis.note) %}⭐{% endfor %}{% for i in range(5 - premier_avis.note) %}☆{% endfor %}
+            </div>
+            <p style="font-size: 18px; font-weight: 600; color: #333; margin: 0;">{{ premier_avis.nom_utilisateur }}</p>
+            <p style="font-size: 14px; color: #777; margin: 8px 0 0 0; font-style: italic;">À propos de: <strong>{{ premier_avis.titre_livre }}</strong></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- Avis Counter -->
+    <div style="text-align: center; margin-top: 20px; color: #777; font-size: 14px;">
+      <span id="avisCounter">1</span> / {{ avis_clients|length }} avis
+    </div>
+    {% else %}
+    <div style="background: #f5f5f5; border-radius: 12px; padding: 40px; text-align: center; color: #777;">
+      <p>Aucun avis client pour le moment. Soyez le premier à partager votre expérience!</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="footerContainer">
+    <div class="footer">
+      <p>&copy; 2025 Book Store. Tous droits réservés.</p>
+      <div class="footerLinks">
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms</a> |
+        <a href="#">About Us</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script-common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script-cards.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script-search.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script-panier.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script-carousel.js') }}"></script>
+  <script>
+    // Initialiser le carrousel avec les données Jinja2
+    initCarousel({{ avis_clients|tojson }});
+  </script>
+</body>
+</html>

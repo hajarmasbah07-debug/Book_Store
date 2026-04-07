@@ -1,0 +1,87 @@
+/* ANIMATIONS */
+@keyframes popupSlideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* NOTIFICATIONS CONTEXTUELLES */
+.popup-notification {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: var(--white);
+  padding: 35px 45px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-xl);
+  z-index: 9999;
+  min-width: 320px;
+  max-width: 500px;
+  text-align: center;
+  animation: popupSlideDown 0.3s ease-out;
+}
+
+.popup-notification.success {
+  border-left: 6px solid yellowgreen;
+}
+
+.popup-notification.error {
+  border-left: 6px solid #ef4444;
+}
+
+.popup-notification.info {
+  border-left: 6px solid var(--primary);
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(4px);
+}
+
+.popup-notification p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.popup-notification .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.popup-notification .close-btn:hover {
+  color: var(--text-dark);
+  transform: rotate(90deg);
+}

@@ -1,0 +1,60 @@
+:root {
+  --primary: #4169bd;       
+  --primary-dark: #2d4a8a;  
+  --primary-light: #5b7ed8;
+  --secondary: #FFFF;    
+  --accent: #C8BFE7;  
+  --accent-hover: #BAD0EE; 
+  --text-dark: #1a202c;
+  --text-medium: #4a5568;
+  --text-light: #718096;
+  --white: #ffffff;
+  --gray-light: #f7fafc;
+  --gray-medium: #e2e8f0;
+  --gray-dark: #cbd5e0;
+  --shadow-sm: 0 2px 8px rgba(65, 105, 189, 0.08);
+  --shadow-md: 0 4px 16px rgba(65, 105, 189, 0.12);
+  --shadow-lg: 0 8px 32px rgba(65, 105, 189, 0.16);
+  --shadow-xl: 0 12px 48px rgba(65, 105, 189, 0.2);
+}
+
+/* STYLES GLOBAUX */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--secondary);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* PIED DE PAGE */
+.footerContainer {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: white;
+  padding: 50px 20px 30px;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.footerLinks {
+  margin: 20px 0;
+  color: #BAD0EE;
+  text-decoration: none;
+}
+
+.footerLinks a {
+  color: #e9f2fe;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.footerLinks a:hover {
+  color: rgb(228, 206, 255);
+}

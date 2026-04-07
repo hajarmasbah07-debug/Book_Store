@@ -1,0 +1,67 @@
+/* EN-TÈTE ET NAVIGATION */
+.headerContainer {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow-md);
+}
+
+.header {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 85px;
+}
+
+.headerLinks {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.headerLinks a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 8px 0;
+}
+
+.headerLinks a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.headerLinks a:hover::after {
+  width: 100%;
+}
+
+.headerLinks a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.logo img {
+  margin-left: -60px;
+  height: 90px;
+  width: 100px;
+  object-fit: cover;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}

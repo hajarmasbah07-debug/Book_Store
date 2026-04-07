@@ -1,0 +1,97 @@
+/* BIENVENUE TEXT - DANCING SCRIPT + PACIFICO + PRESS START 2P FONTS */
+#w {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 55px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.landingPageContainer {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: 60px 30px 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+.landingPageContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  opacity: 0.8;
+}
+
+.landingPage {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.leftSide {
+  flex: 1;
+  text-align: center;
+}
+
+.welcome {
+  font-size: 60px;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+.slogan {
+  font-size: 52px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  line-height: 1.2;
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+}
+
+.description {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* BARRE DE RECHERCHE */
+.searchBar {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  max-width: 550px;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.searchBar input {
+  flex: 0 1 300px;
+  padding: 16px 24px;
+  border-radius: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+}
+
+.searchBar input:focus {
+  border-color: var(--accent);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(200, 191, 231, 0.1);
+}

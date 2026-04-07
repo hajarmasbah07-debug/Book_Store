@@ -1,0 +1,218 @@
+/* SECTIONS */
+.sectionHeader {
+  text-align: center;
+  margin: 40px 0 50px;
+}
+
+.sectionHeader span {
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.sectionHeader h1 {
+  font-size: 36px;
+  color: var(--text-dark);
+  font-family: 'Playfair Display', serif;
+}
+
+/* CARTES */
+.trendingGrid,
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  justify-items: center;
+  padding: 0 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.categoryGrid {
+  margin-bottom: 100px;
+}
+
+.card,
+.categoryCard {
+  width: 100%;
+  max-width: 280px;
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.card:hover,
+.categoryCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.cardImg {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: var(--gray-light);
+  position: relative;
+}
+
+.cardImg img,
+.categoryCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .cardImg img,
+.categoryCard:hover img {
+  transform: scale(1.08);
+}
+
+.cardInfo {
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardInfo .genre {
+  font-size: 10px;
+  color: var(--primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.cardInfo h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-dark);
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: 30px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardInfo > p:not(.genre) {
+  font-size: 12px;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 4px 0 0 0;
+}
+
+.price span {
+  font-size: 12px;
+}
+
+.stars {
+  color: #fbbf24;
+  margin: 4px 0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stars span {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* MEILLEURS VENDEURS */
+.bestSellersScroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 0 20px 30px;
+  scroll-behavior: smooth;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.bestSellersScroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.bestSellersScroll::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.bestSellersScroll::-webkit-scrollbar-track {
+  background: var(--gray-light);
+}
+
+.card {
+  flex: 0 0 240px;
+  max-width: 240px;
+}
+
+/* SECTION CARACTÉRISTIQUES */
+.features {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 50px;
+  flex-wrap: wrap;
+  max-width: 1300px;
+  margin: 50px auto;
+  margin-bottom: 0px;
+}
+
+.feature {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.feature .icon {
+  font-size: 26px;
+  color: var(--primary);
+  min-width: 30px;
+}
+
+.feature h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.feature p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--text-light);
+}

@@ -1,0 +1,74 @@
+/* DESIGN RÉACTIF (Mobile et Tablette) */
+
+@media(max-width: 768px) {
+  .landingPage {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .slogan {
+    font-size: 32px;
+  }
+  
+  .header {
+    height: 70px;
+  }
+  
+  .logo img {
+    height: 60px;
+  }
+  
+  .headerLinks {
+    gap: 20px;
+  }
+  
+  .headerLinks a {
+    font-size: 14px;
+  }
+  
+  /* Tableau de bord réactif */
+  .admin-table {
+    font-size: 12px;
+  }
+  
+  .admin-table th,
+  .admin-table td {
+    padding: 8px 4px;
+  }
+  
+  .admin-table .actions-cell {
+    min-width: 120px;
+  }
+  
+  .admin-table .actions-cell button {
+    padding: 6px 8px;
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  /* Caractéristiques réactives */
+  .features {
+    flex-direction: column;
+    padding: 20px;
+  }
+}
+
+@media(max-width: 480px) {
+  .card,
+  .categoryCard {
+    max-width: 100%;
+  }
+
+  .cardImg img,
+  .categoryCard img {
+    height: auto;
+  }
+  
+  .sectionHeader h1 {
+    font-size: 28px;
+  }
+  
+  .slogan {
+    font-size: 28px;
+  }
+}
